@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
-import { hasFirebaseConfig } from "../firebase";
+import { firebaseConfig, hasFirebaseConfig } from "../firebase";
 
 const envFields = [
   "VITE_FIREBASE_API_KEY",
@@ -9,6 +9,7 @@ const envFields = [
   "VITE_FIREBASE_STORAGE_BUCKET",
   "VITE_FIREBASE_MESSAGING_SENDER_ID",
   "VITE_FIREBASE_APP_ID",
+  "VITE_FIREBASE_MEASUREMENT_ID",
 ];
 
 export default function Login() {
@@ -16,6 +17,7 @@ export default function Login() {
   const error = useAuthStore((state) => state.error);
   const login = useAuthStore((state) => state.login);
   const startPreview = useAuthStore((state) => state.startPreview);
+  const currentHost = window.location.hostname;
 
   if (user) {
     return <Navigate to="/" replace />;
@@ -51,6 +53,16 @@ export default function Login() {
         ) : null}
 
         {error ? <p className="form-error">{error}</p> : null}
+
+        <div className="env-box">
+          <strong>Auth check</strong>
+          <ul>
+            <li>Current authorized-domain value: {currentHost}</li>
+            <li>Firebase authDomain: {firebaseConfig.authDomain || "missing"}</li>
+            <li>Google provider must be enabled in Firebase Authentication.</li>
+            <li>If this is Vercel, add this exact value to Authorized domains and redeploy after env changes.</li>
+          </ul>
+        </div>
       </section>
     </main>
   );

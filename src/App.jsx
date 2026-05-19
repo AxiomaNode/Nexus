@@ -20,6 +20,7 @@ import Profile from "./pages/Profile";
 export default function App() {
   const setUser = useAuthStore((s) => s.setUser);
   const setReady = useAuthStore((s) => s.setReady);
+  const finishRedirectLogin = useAuthStore((s) => s.finishRedirectLogin);
 
   useEffect(() => {
     if (!hasFirebaseConfig || !auth) {
@@ -32,8 +33,10 @@ export default function App() {
       setReady(true);
     });
 
+    finishRedirectLogin();
+
     return () => unsub();
-  }, [setUser, setReady]);
+  }, [setUser, setReady, finishRedirectLogin]);
 
   return (
     <Routes>
